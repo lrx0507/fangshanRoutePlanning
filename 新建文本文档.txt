@@ -1,0 +1,7 @@
+cd E:\bs_project\0330_01\backend
+venv\Scripts\activate
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+
+cd E:\bs_project\0330_01\frontend
+npm run dev

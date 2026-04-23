@@ -1,0 +1,60 @@
+docker run -d \
+  --name fangshan_db \
+  --restart unless-stopped \
+  -e POSTGRES_DB=fangshan_hiking \
+  -e POSTGRES_USER=admin \
+  -e POSTGRES_PASSWORD=admin123 \
+  -e POSTGRES_HOST_AUTH_METHOD=trust \
+  -p 5432:5432 \
+  -v fangshan_pgdata:/var/lib/postgresql/data \
+  postgis/postgis:15-3.4
+
+pj  虚拟机ip地址：192.168.0.112
+POSTGRES_DB=fangshan_hiking
+POSTGRES_USER=admin
+POSTGRES_PASSWORD=admin123 
+
+2. 验证PostGIS扩展安装
+# 创建PostGIS扩展
+docker exec -it fangshan_db psql -U admin -d fangshan_hiking -c "CREATE EXTENSION IF NOT EXISTS postgis;"
+
+# 创建PostGIS拓扑扩展  
+docker exec -it fangshan_db psql -U admin -d fangshan_hiking -c "CREATE EXTENSION IF NOT EXISTS postgis_topology;"
+
+# 验证PostGIS版本
+docker exec -it fangshan_db psql -U admin -d fangshan_hiking -c "SELECT PostGIS_Version();"
+
+# 验证数据库连接
+docker exec -it fangshan_db psql -U admin -d fangshan_hiking -c "SELECT current_database(), current_user, version();"
+
+
+
+3. 初始化数据库结构（可选）
+# 如果需要手动执行初始化脚本
+docker exec -i fangshan_db psql -U admin -d fangshan_hiking < init.sql
+
+
+4. 管理命令 
+# 查看容器状态
+docker ps -f name=fangshan_db
+
+# 查看容器日志
+docker logs fangshan_db
+
+# 进入容器交互式shell
+docker exec -it fangshan_db bash
+
+# 直接连接数据库
+docker exec -it fangshan_db psql -U admin -d fangshan_hiking
+
+# 停止容器
+docker stop fangshan_db
+
+# 重启容器
+docker restart fangshan_db
+
+# 删除容器（注意：会保留数据卷）
+docker rm -f fangshan_db
+
+192.168.0.112 已执行docker\init.sql，启动测试吧
+

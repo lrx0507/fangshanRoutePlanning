@@ -1,0 +1,229 @@
+/* 统一主题色彩 */
+:root {
+  --primary-color: #409EFF;
+  --primary-dark: #337ecc;
+  --primary-light: #79bbff;
+  --secondary-color: #67C23A;
+  --warning-color: #E6A23C;
+  --danger-color: #F56C6C;
+  --info-color: #909399;
+  --success-color: #67C23A;
+  
+  --text-primary: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+  --text-placeholder: #C0C4CC;
+  
+  --border-light: #EBEEF5;
+  --border-base: #DCDFE6;
+  --border-dark: #D4D7DE;
+  
+  --bg-white: #FFFFFF;
+  --bg-light: #F8F9FA;
+  --bg-lighter: #FAFAFA;
+  
+  --gradient-primary: linear-gradient(135deg, #409EFF 0%, #1890ff 100%);
+  --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-card: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  
+  --shadow-light: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-base: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-heavy: 0 8px 32px rgba(0, 0, 0, 0.15);
+  
+  --border-radius-small: 8px;
+  --border-radius-base: 12px;
+  --border-radius-large: 16px;
+  --border-radius-xl: 20px;
+}
+
+/* 全局美化样式 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--text-primary);
+  background: var(--bg-light);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 按钮统一样式 */
+.el-button--primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  border-radius: var(--border-radius-base) !important;
+  box-shadow: var(--shadow-light) !important;
+  transition: all 0.3s ease !important;
+}
+
+.el-button--primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-base) !important;
+}
+
+.el-button {
+  border-radius: var(--border-radius-base) !important;
+  font-weight: 500 !important;
+}
+
+/* 卡片统一样式 */
+.el-card {
+  border: none !important;
+  border-radius: var(--border-radius-large) !important;
+  box-shadow: var(--shadow-light) !important;
+  transition: all 0.3s ease !important;
+}
+
+.el-card:hover {
+  box-shadow: var(--shadow-base) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* 输入框统一样式 */
+.el-input__wrapper {
+  border-radius: var(--border-radius-base) !important;
+  box-shadow: var(--shadow-light) !important;
+  border: 1px solid var(--border-light) !important;
+  transition: all 0.3s ease !important;
+}
+
+.el-input__wrapper:hover,
+.el-input__wrapper.is-focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2) !important;
+}
+
+/* 选择器统一样式 */
+.el-select .el-input__wrapper {
+  border-radius: var(--border-radius-base) !important;
+}
+
+/* 表格统一样式 */
+.el-table {
+  border-radius: var(--border-radius-large) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-light) !important;
+}
+
+.el-table th.el-table__cell {
+  background: var(--bg-lighter) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* 对话框统一样式 */
+.el-dialog {
+  border-radius: var(--border-radius-xl) !important;
+  box-shadow: var(--shadow-heavy) !important;
+}
+
+.el-dialog__header {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0 !important;
+}
+
+.el-dialog__title {
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+/* 消息提示统一样式 */
+.el-message {
+  border-radius: var(--border-radius-base) !important;
+  box-shadow: var(--shadow-base) !important;
+}
+
+/* 标签统一样式 */
+.el-tag {
+  border-radius: var(--border-radius-xl) !important;
+  border: none !important;
+  font-weight: 500 !important;
+}
+
+/* 菜单统一样式 */
+.el-menu {
+  border: none !important;
+}
+
+.el-menu-item {
+  border-radius: var(--border-radius-base) !important;
+  margin: 0 4px !important;
+  transition: all 0.3s ease !important;
+}
+
+.el-menu-item:hover {
+  background: rgba(64, 158, 255, 0.1) !important;
+  color: var(--primary-color) !important;
+}
+
+.el-menu-item.is-active {
+  background: var(--gradient-primary) !important;
+  color: white !important;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-lighter);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInFromRight 0.6s ease-out;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .el-card {
+    margin-bottom: 15px !important;
+  }
+  
+  .el-button {
+    width: 100% !important;
+    margin-bottom: 10px !important;
+  }
+}

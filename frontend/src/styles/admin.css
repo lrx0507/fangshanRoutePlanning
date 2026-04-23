@@ -1,0 +1,179 @@
+/* ========================================================
+   管理后台全局主题 - admin.css
+   ======================================================== */
+
+/* ---- 侧边栏 ---- */
+.admin-sidebar {
+  background: linear-gradient(180deg, #1a1d3e 0%, #262a5a 60%, #2d3270 100%) !important;
+  overflow: hidden;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-logo-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.admin-logo-sub {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 11px;
+  margin-top: 1px;
+}
+
+/* ---- 菜单 ---- */
+.admin-menu {
+  border: none !important;
+  background: transparent !important;
+  padding: 10px 0;
+}
+
+.admin-menu .el-menu-item {
+  color: rgba(255, 255, 255, 0.6) !important;
+  margin: 3px 12px !important;
+  border-radius: 10px !important;
+  height: 46px !important;
+  line-height: 46px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.admin-menu .el-menu-item .el-icon {
+  color: rgba(255, 255, 255, 0.55) !important;
+  font-size: 18px !important;
+  transition: color 0.2s ease !important;
+}
+
+.admin-menu .el-menu-item:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+.admin-menu .el-menu-item:hover .el-icon {
+  color: #fff !important;
+}
+
+.admin-menu .el-menu-item.is-active {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.45) !important;
+}
+
+.admin-menu .el-menu-item.is-active .el-icon {
+  color: #fff !important;
+}
+
+/* 侧边栏底部分隔线（返回主站等） */
+.admin-menu .el-menu-item:last-child {
+  margin-top: 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 20px !important;
+}
+
+/* ---- 顶部 Header ---- */
+.admin-header {
+  background: #fff !important;
+  border-bottom: 1px solid #e8ecf2 !important;
+  padding: 0 !important;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 28px;
+}
+
+.header-content h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-content h2::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 22px;
+  background: linear-gradient(180deg, #6366f1, #8b5cf6);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ---- 主内容区 ---- */
+.admin-main {
+  background: #f4f6fb !important;
+  padding: 24px !important;
+  overflow-y: auto;
+}
+
+/* ---- 通用卡片 ---- */
+.admin-main .el-card {
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04) !important;
+  transition: box-shadow 0.2s ease !important;
+}
+
+.admin-main .el-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 16px 32px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ---- 表格美化 ---- */
+.admin-main .el-table {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.admin-main .el-table th {
+  background: #f8fafc !important;
+  color: #374151 !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+
+.admin-main .el-table td {
+  color: #4b5563 !important;
+  font-size: 13px !important;
+}
+
+.admin-main .el-table--striped .el-table__body tr.el-table__row--striped td {
+  background: #fafbfd !important;
+}
+
+/* ---- 按钮美化 ---- */
+.admin-main .el-button--primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35) !important;
+}
+
+.admin-main .el-button--primary:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45) !important;
+}
